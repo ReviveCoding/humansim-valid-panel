@@ -21,30 +21,39 @@ The F3 minus F0 Brier difference was +0.00045718 (95% interval −0.00229770 to 
 
 ## Run the checks
 
-Use a Linux checkout, or a checkout inside a WSL Linux filesystem. The historical numerical environment uses CPython 3.12.14.
+Clone the repository into a Linux filesystem, such as the home directory of a WSL distribution. Run the following in the repository root. The checks use CPython 3.12.14 and the dependencies pinned for the historical study.
 
 ```bash
 python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r release/G8_HumanSim/requirements.txt
-bash tools/g8.sh future preflight
-bash tools/g8.sh future verify-synthetic
-python -m unittest discover -s tests -p test_verified_fixes.py
-run_dir=$(mktemp -d)
-python tests/run_survey_cli.py "$run_dir/fieldwork"
+.venv/bin/python -m pip install -r release/G8_HumanSim/requirements.txt
+bash tools/g8.sh verify
 ```
 
-The synthetic suite rejects access to survey inputs and network calls. The separate CLI exercise uses a fabricated frame to check assignment, issuance, late receipt, withdrawal, score denominators and the paired design variance against a hand calculation. It writes a command log and an aggregate result in the directory supplied.
+The same command runs in continuous integration. It checks the environment, exercises forecast and replay contracts, checks the published estimates and runs the survey CLI on a fabricated frame. The CLI checks assignment, late receipt, withdrawal, score denominators and the paired design variance against a hand calculation. The synthetic forecast suite blocks survey inputs and network calls. To keep the CLI command log for inspection, run `.venv/bin/python tests/run_survey_cli.py /path/to/new-directory` with an existing parent directory.
 
 ## Use the study workflows
 
 ```bash
+bash tools/g8.sh --help
 bash tools/g8.sh future plan
 bash tools/g8.sh future prepare-anes --help
 bash tools/g8.sh future infer --help
 bash tools/g8.sh future survey --help
 ```
 
-The repository includes study code, tests, a source catalog and aggregate findings. Respondent data, sealed outcomes and original evidence archives stay with their custodians. Historical replay also requires the checksum-identified reference kit, its evidence and parent archives, the eight original survey archives and the applicable probability locks. Place the reference kit at `release/G8_HumanSim_Reproduction_Kit.zip`, its `parent/` and `evidence/` directories under `release/G8_HumanSim/`, and survey inputs under `inputs/`. The historical verifier checks the archive and input hashes before fitting. New issue and selection records bind to the implementation and numerical environment that produced them.
+## Replay the historical study
+
+The tagged source contains the study code, tests, source catalog and aggregate findings. A custodian supplies the historical archives for local replay.
+
+| Local path from the repository root | Contents and use |
+| --- | --- |
+| `release/G8_HumanSim_Reproduction_Kit.zip` | Original reference kit. Its SHA-256 is `bbe06edd20d2433c864b11ce50cfd283932fae7c35adabbbe822226cb32118d5`. |
+| `release/G8_HumanSim/parent/` and `release/G8_HumanSim/evidence/` | Copy these two directories from the original kit. Keep the tagged scripts and source catalog in place. |
+| `inputs/` | The eight ANES and GSS archives listed in the source catalog. |
+| `inputs/G8_E5_frozen_forecasts.zip` and `inputs/g8_public_classical_projection.zip` | Two additional inputs for restoring forecasts from the archived E5 run. |
+
+With these assets, `bash tools/g8.sh restore` reconstructs and verifies an E5 work directory. Use `bash tools/g8.sh status` to inspect the resulting receipts. To reconstruct E1 through E5 from the source archives, use `bash tools/g8.sh baseline`. The SHA-256 inventory inside the original kit applies to that archive. For the tagged source ZIP, use the checksum attached to its GitHub release.
+
+New issue and selection records bind to the implementation and numerical environment that produced them. The published development findings remain retrospective. A new independent field study requires its own sampling frame and participant-exclusion record.
 
 [Source catalog](release/G8_HumanSim/sources.json) · [Historical replay record](release/G8_HumanSim/verified_replay.json)

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+/inputs/
+/runs/
+/logs/
+/prior/
+/recovery/
+/release/*.zip
+/release/G8_HumanSim/parent/
+/release/G8_HumanSim/evidence/

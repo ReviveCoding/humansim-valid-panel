@@ -1,0 +1,57 @@
+{
+  "official_2024_stata.zip": {
+    "sha256": "5d5cd73913d167e376f8bdd0d2198cb678016ee7b20b92fb85525b0f575aea8b",
+    "url": "https://electionstudies.org/anes_timeseries_2024_stata_20260519/",
+    "group": "anes"
+  },
+  "official_panel.zip": {
+    "sha256": "fa935f061fa8e4265c748ca56e5f83fbbfbfd7aa25ffac0a4bf11aa5cfef31ee",
+    "url": "https://electionstudies.org/anes_mergedfile_2016-2020-2024panel_csv_20260519/",
+    "group": "anes"
+  },
+  "official_crosswalk.zip": {
+    "sha256": "9a54fad3717387fec9aadc79735135904558d5aa04326870dadbe8d210b9a47e",
+    "url": "https://electionstudies.org/repeated_variables_2016_20_24/",
+    "group": "anes"
+  },
+  "question_timings.zip": {
+    "sha256": "f9c63e9de87a6dc678584c38f4dcde380981370d7b09b88451c5e3cac0ecec33",
+    "url": "https://electionstudies.org/anes_timeseries_2024_questiontimings_csv_20251121/",
+    "group": "clock"
+  },
+  "anes_gss_2020.zip": {
+    "sha256": "13c7e3f517957b40cfbb6a9b35c68e0ed56a16b747d94396fb8ea0f740273fc7",
+    "url": "https://electionstudies.org/anes_timeseries_2020_gss_stata_20220408/",
+    "group": "gss"
+  },
+  "gss_panel20.zip": {
+    "sha256": "d1ae45c793a4fc3f8bbf4af65b11762c8d814106cecd11f244a2831d2272dc6d",
+    "url": "https://gss.norc.org/content/dam/gss/get-the-data/documents/stata/GSS_2020_panel_stata_1a.zip",
+    "group": "gss"
+  },
+  "gss2014.zip": {
+    "sha256": "46b7e9897f65ab7d8d6120f40f2eca8954c9e6f32b4421f65e181f34da0aaedc",
+    "url": "https://gss.norc.org/content/dam/gss/get-the-data/documents/stata/2014_stata.zip",
+    "group": "gss"
+  },
+  "gss2024.zip": {
+    "sha256": "107c11ce811c004207844bd2d23265ec32370e27b72d965c630fe849fc971b6f",
+    "url": "https://gss.norc.org/content/dam/gss/get-the-data/documents/stata/2024_stata.zip",
+    "group": "gss"
+  },
+  "HumanSim_Valid_Methods_Implementation_and_Results.zip": {
+    "sha256": "f8e837b4cc60f2b8159e949ed7ebf41c6a862068eb21fcfd02130b75a2002ae3",
+    "url": "urn:sha256:f8e837b4cc60f2b8159e949ed7ebf41c6a862068eb21fcfd02130b75a2002ae3",
+    "group": "owner"
+  },
+  "HumanSim_Valid_v1_2_CPU_First_Evidence.zip": {
+    "sha256": "58c6ab5e5ef6a6a6c5f762afa41b4c8349896d7f82fd6efce1328bead722c3c7",
+    "url": "urn:sha256:58c6ab5e5ef6a6a6c5f762afa41b4c8349896d7f82fd6efce1328bead722c3c7",
+    "group": "owner"
+  },
+  "HumanSim_Valid_Experiment_Package.zip": {
+    "sha256": "d8ca9d0f943bc2520d7e56ceafa82714535611b3d93b8ea3a3251edc852f5f2d",
+    "url": "urn:sha256:d8ca9d0f943bc2520d7e56ceafa82714535611b3d93b8ea3a3251edc852f5f2d",
+    "group": "owner"
+  }
+}

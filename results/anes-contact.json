@@ -1,0 +1,59 @@
+{
+  "study": "ANES 2024 Time Series",
+  "item": "V242036",
+  "population": "Nonfinal new recruits",
+  "weight": "V240103b",
+  "issue_days": 105,
+  "late_period_starts": "2024-11-27",
+  "counts": {
+    "issued": 1931,
+    "scored": 1930,
+    "early": 904,
+    "late": 1026,
+    "yes": 201
+  },
+  "weighted_brier": {
+    "F0_E4": 0.08163326991509164,
+    "E6": 0.08136752889488523,
+    "F1": 0.08145365030295401,
+    "F3": 0.08209044773970815
+  },
+  "historical_probability_replay": {
+    "E4": {
+      "n": 1931,
+      "n_finite": 1931,
+      "n_within": 1931,
+      "max_abs_difference": 4.829470157119431e-15
+    },
+    "E6": {
+      "n": 1931,
+      "n_finite": 1931,
+      "n_within": 1931,
+      "max_abs_difference": 9.103828801926284e-15
+    }
+  },
+  "paired_delta_brier": {
+    "F3_minus_F0": {
+      "ci95": [
+        -0.0022976975905717183,
+        0.0032120532398047523
+      ],
+      "point": 0.000457177824616517
+    },
+    "F3_minus_F1": {
+      "point": 0.0006367974367541412,
+      "ci95": [
+        -0.0020249100179604864,
+        0.003298504891468769
+      ]
+    }
+  },
+  "psu_deletions": {
+    "fresh": 2109,
+    "panel": 101
+  },
+  "design_degrees_of_freedom": 2079,
+  "development_selection": "F0",
+  "independent_registrations": 0,
+  "sealed_outcome_reads": 0
+}

@@ -32,8 +32,7 @@ def validate_inputs(root):
     require(sha(release) == KIT_HASH, 'Release ZIP differs from the published package.')
     with ZipFile(release) as package:
         sums = package.read('G8_HumanSim/SHA256SUMS.txt')
-    require((kit/'SHA256SUMS.txt').read_bytes() == sums, 'Release inventory differs.')
-    with ZipFile(release) as package:
+        require((kit/'SHA256SUMS.txt').read_bytes() == sums, 'Release inventory differs.')
         for row in sums.decode().splitlines():
             digest, name = row.split(maxsplit=1)
             if name in {'G8_HumanSim_Reproduction_Guide_EN.md', 'sources.json'}:

@@ -82,6 +82,9 @@ def panel_updates(panel, roster_goal, fold):
             shifts[k] = delta
         return shifts,float(add),{"status":"no_calibrators" if not panel else "no_roster"}
     x = features(panel,fold)
+    def variation(s, w):
+        return float(np.abs(np.average(x[:,s],axis=0,weights=w)-roster_goal[s]).sum()/2)
+    before = {g:variation(s,weights) for g,s in FAMILIES.items()}
     for name, groups in (("all",list(FAMILIES)), ("age",["age"]), ("mode",["mode"]),
                          ("risk",["risk"]), ("age_risk",["age","risk"])):
         columns = np.concatenate([np.arange(14)[FAMILIES[g]] for g in groups])
@@ -90,8 +93,7 @@ def panel_updates(panel, roster_goal, fold):
         ratio = new/weights
         by_family[name]=dict(n=len(q),events=int(y.sum()),ess=kish(new),at_cap=float(np.mean(
             np.isclose(ratio,3)|np.isclose(ratio,1/3))),max_weight_share=float(max(new)/sum(new)),
-            tv={g:[float(np.abs(np.average(x[:,s],axis=0,weights=w)-roster_goal[s]).sum()/2)
-                   for w in (weights,new)] for g,s in FAMILIES.items()},status=status)
+            tv={g:[before[g],variation(s,new)] for g,s in FAMILIES.items()},status=status)
         if name=="all":
             diagnostics=dict(by_family[name],ess_before=n)
     diagnostics["ablations"]=by_family

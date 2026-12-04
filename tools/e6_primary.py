@@ -68,25 +68,31 @@ def balance(features, base_weights, target_mean, *, with_status=False):
 def issue(source, target, e4, roster, roster_features, source_features, methods):
     eligible = methods.eligible(source)
     pred = e4.copy()
-    diag = []
-    for outer, day in np.unique(np.c_[target['fold'], target['day']], axis=0):
+    pairs = np.unique(np.c_[target['fold'], target['day']], axis=0)
+    by_day = {}
+    for index, (outer, day) in enumerate(pairs):
+        by_day.setdefault(day, []).append((index, outer))
+    diag = [None] * len(pairs)
+    for day, folds in by_day.items():
         use = eligible & (source['endday'] < day)
         known = (roster >= 0) & (roster < day)
-        sel = (target['fold'] == outer) & (target['day'] == day)
-        row = dict(fold=int(outer), day=int(day), people=int(sel.sum()),
-                   earlier_calibrators=int(use.sum()), known_roster=int(known.sum()))
-        if use.any() and known.any():
-            goal = roster_features[known].mean(axis=0)
-            weights, before, after, status = balance(source_features[outer][use], source['w'][use],
-                                                     goal, with_status=True)
-            delta = methods.one_offset(source['B'][outer, use], source['y'][use], weights)
-            pred[sel] = expit(logit(target['B'][sel]) + delta)
-            row.update(ess=float(methods.neff(weights)), events=int(source['y'][use].sum()),
-                       gap_before=before, gap_after=after, balance_status=status, used_roster=status == 'fitted')
-        else:
-            row['used_roster'] = False
-            row['balance_status'] = 'no_calibrators' if not use.any() else 'no_roster'
-        diag.append(row)
+        n_use, n_known = int(use.sum()), int(known.sum())
+        goal = roster_features[known].mean(axis=0) if n_use and n_known else None
+        for index, outer in folds:
+            sel = (target['fold'] == outer) & (target['day'] == day)
+            row = dict(fold=int(outer), day=int(day), people=int(sel.sum()),
+                       earlier_calibrators=n_use, known_roster=n_known)
+            if goal is not None:
+                weights, before, after, status = balance(source_features[outer][use], source['w'][use],
+                                                         goal, with_status=True)
+                delta = methods.one_offset(source['B'][outer, use], source['y'][use], weights)
+                pred[sel] = expit(logit(target['B'][sel]) + delta)
+                row.update(ess=float(methods.neff(weights)), events=int(source['y'][use].sum()),
+                           gap_before=before, gap_after=after, balance_status=status, used_roster=status == 'fitted')
+            else:
+                row['used_roster'] = False
+                row['balance_status'] = 'no_calibrators' if not n_use else 'no_roster'
+            diag[index] = row
     require(np.all(np.isfinite(pred) & (pred > 0) & (pred < 1)), 'Invalid issued probabilities.')
     return pred, diag
 

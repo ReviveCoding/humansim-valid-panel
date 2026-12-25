@@ -1,0 +1,195 @@
+% Build with pdfLaTeX. All tables and references are embedded.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier,geometry,booktabs,tabularx,xcolor,graphicx,hyperref}
+\geometry{top=1.08in,bottom=1.02in,left=1.04in,right=1.04in,headheight=16pt,headsep=23pt,footskip=34pt}
+\definecolor{Ink}{HTML}{162F46}
+\definecolor{Teal}{HTML}{006E68}
+\definecolor{Mist}{HTML}{EDF5F3}
+\definecolor{Muted}{HTML}{455D6A}
+\hypersetup{pdftitle={Updating survey forecasts as fieldwork progresses},pdfauthor={Jinwoo Bae},colorlinks=true,urlcolor=Teal,linkcolor=Teal,pdfdisplaydoctitle=true}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{4.5pt}
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\sffamily\color{Ink}#1\par}\nobreak}
+\newcommand{\kicker}[1]{{\sffamily\bfseries\small\color{Teal}#1\par}\nobreak}
+\newcommand{\chaptertitle}[2]{\newpage\pdfbookmark[0]{#2}{part\thepage}\kicker{#1}\vspace{1pt}{\raggedright\color{Ink}\sffamily\fontsize{21}{24}\selectfont\bfseries #2\par}\vspace{5pt}}
+\newcommand{\mathline}[1]{\par\begingroup
+\setlength{\fboxsep}{9pt}\sbox0{$\displaystyle #1$}
+\colorbox{Mist}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][c]{\color{Ink}\ifdim\wd0>.92\linewidth\resizebox{.92\linewidth}{!}{\usebox0}\else\usebox0\fi}}\par\endgroup}
+\newcommand{\entry}[2]{\par\noindent\hangindent=2.7em\hangafter=1\makebox[2.7em][l]{\textsf{\bfseries\color{Muted}#1}}#2\par}
+\makeatletter
+\def\ps@research{\def\@oddhead{\hbox to\textwidth{\color{Teal}\rule{15pt}{3pt}\hspace{7pt}\small\sffamily\bfseries RESEARCH\hfill\color{Muted}\footnotesize humansim-valid-panel}}
+\def\@oddfoot{\hbox to\textwidth{\sffamily\footnotesize\color{Muted}Jinwoo Bae\hfill Technical report\quad\textcolor{Teal}{\bfseries\thepage}}}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\begin{document}
+\color{Ink}
+\linespread{1.075}\selectfont
+
+
+\pdfbookmark[0]{Updating survey forecasts as fieldwork progresses}{opening}
+
+\kicker{01\quad RESEARCH QUESTION}
+
+{\raggedright\fontsize{25}{28}\selectfont\sffamily\bfseries Updating survey forecasts as fieldwork progresses\par}
+
+{\small\sffamily Jinwoo Bae\quad\textcolor{Muted}{25 December 2026}\par}
+
+\textcolor{Teal}{\rule{\linewidth}{.9pt}}
+
+The 2024 ANES item V242036 asks about contact with a federal elected official or staff in the previous year. The development study asks whether fresh answers improve forecasts for new recruits relative to an update based on prior panel responses.
+
+\sub{Main finding}
+
+The roster-balanced update achieved the lowest pooled Brier loss, while the prespecified block rule kept the previous-day panel. A single pooled loss also leaves the direction of population error undetermined.
+
+\sub{Issuance before scoring}
+
+Calibration and evaluation have distinct roles. Each probability is locked before joining the evaluation answer. The retrospective workflow uses interview completion date as a proxy for availability. A delay between completion and actual access could change what a live forecaster knows.
+
+Of 1,931 forecasts issued across 105 dates, 1,930 had a valid answer. The 904 early and 1,026 late answers included 201 positives overall. Use V240103b weights for the Brier score $B=\sum_i w_i(p_i-y_i)^2/\sum_i w_i$. Population rate error instead takes the absolute value after aggregating signed residuals. Errors that cancel in the rate can still increase Brier loss.
+
+\medskip
+
+\par\begingroup\sffamily\footnotesize\setlength{\parskip}{0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.4\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.24\dimexpr\linewidth-18pt\relax}@{}}
+\toprule
+\bfseries\color{Teal} Comparison & \bfseries\color{Teal} Endpoint & \bfseries\color{Teal} Study scope \\
+\midrule
+F0, E6, F1 and F3 & Weighted individual and rate errors & Development \\
+\bottomrule
+\end{tabular}\par\endgroup
+
+\vfill{\small\sffamily\color{Muted}Source revision\quad\href{https://github.com/ReviveCoding/humansim-valid-panel/tree/e1c2771e5f35ed247a11246cd371ecaa7b4ef35c}{\texttt{e1c2771e5f35}}\hfill Recorded evidence \enspace 2\quad Analysis \enspace 3\quad Audit \enspace 4\par}
+
+\normalsize
+
+\chaptertitle{02\quad EVIDENCE}{Experimental record}
+
+\begingroup 
+
+\sub{Development result}
+
+\par\begingroup\sffamily\small\setlength{\parskip}{0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.65092\dimexpr\linewidth-9pt\relax}>{\raggedright\arraybackslash}p{0.34908\dimexpr\linewidth-9pt\relax}@{}}
+\toprule
+\bfseries\color{Teal} Update & \bfseries\color{Teal} Weighted Brier \\
+\midrule
+F0, previous-day panel & 0.08163327 \\
+E6, roster-balanced panel & 0.08136753 \\
+F1, mode conditional & 0.08145365 \\
+F3, direct fresh sample & 0.08209045 \\
+\bottomrule
+\end{tabular}\par\endgroup
+
+F3 minus F0 was +0.00045718 (95\% interval \ensuremath{-}0.00229770 to +0.00321205). Against F1 the difference was +0.00063680 (\ensuremath{-}0.00202491 to +0.00329850). Each comparison used 2,210 paired primary sampling unit deletions. Deleting the same unit from both methods preserves shared design variation.
+
+\sub{Earlier multi-item comparison}
+
+The historical HumanSim-Valid study used 968 development respondents and ten items. Against the training-share offset, temperature-scaled boosting reduced macro half-Brier from 0.242159 to 0.241106 and macro total variation from 0.043104 to 0.028166. These correspond to relative reductions of 0.43\% and 34.7\%. The larger aggregate improvement illustrates how a distribution can move closer to the target with little change in individual loss. The item set, outcome space and cohort differ from the contact experiment above, so their absolute scores cannot be ranked together.
+
+\sub{Numerical check}
+
+\mathline{0.08209045-0.08163327=0.00045718}
+
+The direction of the paired contrast means the fresh-sample update lost on the pooled point estimate. At issue is transfer across fieldwork dates, which cannot be resolved by selecting the lowest aggregate after observing all answers.
+
+\endgroup
+
+\chaptertitle{03\quad ANALYSIS}{Why rate accuracy and individual error separate}
+
+Normalize nonnegative survey weights so they sum to one. Let $e_i=p_i-y_i$ and $\mu=\sum_i w_i e_i$ under that normalization. The signed rate error is $\mu$ when forecasts and outcomes refer to the same weighted respondents.
+
+\sub{Proposition}
+
+Weighted individual loss decomposes exactly into squared rate error and residual dispersion. Reducing the former can be offset by an increase in the latter.
+
+\mathline{\sum_i w_i e_i^2=\mu^2+\sum_i w_i(e_i-\mu)^2.}
+
+\textbf{Derivation.} Write each residual as $(e_i-\mu)+\mu$ and expand. The cross term vanishes because the weighted deviations sum to zero. As a consequence, absolute rate error cannot exceed the square root of the Brier score. Two forecasts with opposite errors can have zero aggregate error while both are inaccurate.
+
+\sub{Sensitivity to assumptions}
+
+\par\begingroup\sffamily\small\setlength{\parskip}{0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.32\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.34\dimexpr\linewidth-18pt\relax}@{}}
+\toprule
+\bfseries\color{Teal} Rate error, pp & \bfseries\color{Teal} Squared mean & \bfseries\color{Teal} Dispersion at F0 loss \\
+\midrule
+0 & 0 & 0.081633 \\
+1 & 0.0001 & 0.081533 \\
+2 & 0.0004 & 0.081233 \\
+5 & 0.0025 & 0.079133 \\
+10 & 0.01 & 0.071633 \\
+\bottomrule
+\end{tabular}\par\endgroup
+
+These are compatible second-moment partitions for a fixed total, without asserting a particular observed rate. At two percentage points the squared mean alone is 0.0004, close in magnitude to the F3 versus F0 difference. The Brier difference cannot locate the component that moved.
+
+\chaptertitle{04\quad VERIFICATION}{Separating probability quality from action quality}
+
+\kicker{Audit unit\quad primary sampling unit}
+
+For each deletion replicate renormalize the retained weights and reconstruct both squared means and dispersions. Sum these components before differencing the two methods. Check whether the time at which a response entered calibration preceded issuance. Delayed answers can invalidate an otherwise correct score.
+
+\sub{Statistical considerations}
+
+For a binary event with conditional probability $q$, consider a forecast $p$ issued before observing its realization. Conditional expected squared error decomposes into an irreducible event term and the squared discrepancy in the forecast.
+
+\mathline{E[(p-Y)^2\mid X]=q(1-q)+(p-q)^2,\qquad q=P(Y=1\mid X).}
+
+Expand $q(1-p)^2+(1-q)p^2$ and complete the square. The second term vanishes at $p=q$. A monotone transformation can preserve a ranking while changing the value of this term. Binning scores can also mask positive and negative calibration errors inside a bin.
+
+To compare probability quality, keep the cohort and its weights fixed and preserve both raw and recalibrated predictions. To compare decisions, apply the exact threshold or budget separately. If outcomes arrive late, inspect the scoring mask by forecast level. Informative missingness can change the apparent calibration even when the scoring code is correct.
+
+\sub{Decision and replication}
+
+The four-block development rule retained F0 despite E6's lower pooled score. Reconcile issue counts and weights in the ANES record before replaying the historical kit. For an independent test, freeze the sampling frame and record when each answer becomes available. The development table cannot establish improvement in both individual forecasts and population rates on a new survey.
+
+\chaptertitle{05\quad SOURCES}{Evidence and references}
+
+\sub{humansim-valid-panel}
+
+{\small\sffamily\color{Muted}The repository links below identify the evidence revision. The additional calculations on pages 2 and 3 use the stated inputs and assumptions.\par}
+
+\begingroup\small\raggedright
+
+\entry{R1}{\href{https://github.com/ReviveCoding/humansim-valid-panel/blob/e1c2771e5f35ed247a11246cd371ecaa7b4ef35c/README.md}{Project documentation}}
+
+\entry{R2}{\href{https://github.com/ReviveCoding/humansim-valid-panel/blob/e1c2771e5f35ed247a11246cd371ecaa7b4ef35c/results/anes-contact.json}{results/\allowbreak{}anes-contact.json}}
+
+\entry{R3}{\href{https://github.com/ReviveCoding/humansim-valid-panel/blob/e1c2771e5f35ed247a11246cd371ecaa7b4ef35c/E6_PROTOCOL.md}{E6\_\allowbreak{}PROTOCOL.md}}
+
+\entry{R4}{\href{https://github.com/ReviveCoding/humansim-valid-panel/blob/e1c2771e5f35ed247a11246cd371ecaa7b4ef35c/tools/preexperiment/contact_inference.py}{tools/\allowbreak{}preexperiment/\allowbreak{}contact\_\allowbreak{}inference.py}}
+
+\entry{R5}{\href{https://github.com/ReviveCoding/humansim-valid-panel/blob/e1c2771e5f35ed247a11246cd371ecaa7b4ef35c/docs/study-guide.md}{docs/\allowbreak{}study-guide.md}}
+
+\entry{A1}{Jinwoo Bae. HumanSim-Valid. Interim Technical Report, English edition. Ten-item development comparison.}
+
+\endgroup
+
+\sub{Methods and data}
+
+ANES [M1] defines the item and survey design. The probability score [M2] is evaluated using the study weights. Resampling theory [M3] provides background. The recorded contact comparison specifically uses paired sampling-unit deletions.
+
+\begingroup\small\raggedright
+
+\entry{M1}{\href{https://electionstudies.org/data-center/2024-time-series-study/}{American National Election Studies. 2024 Time Series Study. Study design and documentation.}}
+
+\entry{M2}{\href{https://journals.ametsoc.org/view/journals/mwre/78/1/1520-0493_1950_078_0001_vofeit_2_0_co_2.xml}{G. Brier (1950). Verification of Forecasts Expressed in Terms of Probability. Monthly Weather Review 78, 1-3.}}
+
+\entry{M3}{\href{https://doi.org/10.1214/aos/1176344552}{B. Efron (1979). Bootstrap Methods: Another Look at the Jackknife. Annals of Statistics. 10.1214/aos/1176344552}}
+
+\endgroup
+
+\vfill\textcolor{Teal}{\rule{\linewidth}{.5pt}}
+
+{\small\sffamily\href{https://github.com/ReviveCoding/humansim-valid-panel}{ReviveCoding / humansim-valid-panel}\par}
+
+\end{document}

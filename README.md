@@ -58,4 +58,6 @@ New issue and selection records bind to the implementation and numerical environ
 
 [Source catalog](release/G8_HumanSim/sources.json) · [Historical replay record](release/G8_HumanSim/verified_replay.json)
 
-[Technical report](TECHNICAL_REPORT.md)
+## Technical report
+
+[PDF](TECHNICAL_REPORT.pdf) · [LaTeX source](TECHNICAL_REPORT.tex) · [Short report](TECHNICAL_REPORT.md)

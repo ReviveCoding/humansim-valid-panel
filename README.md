@@ -57,3 +57,5 @@ With these assets, `bash tools/g8.sh restore` reconstructs and verifies an E5 wo
 New issue and selection records bind to the implementation and numerical environment that produced them. The published development findings remain retrospective. A new independent field study requires its own sampling frame and participant-exclusion record.
 
 [Source catalog](release/G8_HumanSim/sources.json) · [Historical replay record](release/G8_HumanSim/verified_replay.json)
+
+[Technical report](TECHNICAL_REPORT.md)

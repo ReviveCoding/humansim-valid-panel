@@ -21,6 +21,10 @@ Of 1,931 forecasts issued across 105 dates, 1,930 had a valid answer. The 904 ea
 
 F3 minus F0 was +0.00045718 (95% interval −0.00229770 to +0.00321205). Against F1 the difference was +0.00063680 (−0.00202491 to +0.00329850). Each comparison used 2,210 paired primary sampling unit deletions. Deleting the same unit from both methods preserves shared design variation.
 
+## Earlier multi-item comparison
+
+The historical HumanSim-Valid study used 968 development respondents and ten items. Against the training-share offset, temperature-scaled boosting reduced macro half-Brier from 0.242159 to 0.241106 and macro total variation from 0.043104 to 0.028166. These correspond to relative reductions of 0.43% and 34.7%. The larger aggregate improvement illustrates how a distribution can move closer to the target with little change in individual loss. The item set, outcome space and cohort differ from the contact experiment above, so their absolute scores cannot be ranked together.
+
 ## Decision and replication
 
 The four-block development rule retained F0 despite E6's lower pooled score. Reconcile issue counts and weights in the ANES record before replaying the historical kit. For an independent test, freeze the sampling frame and record when each answer becomes available. The development table cannot establish improvement in both individual forecasts and population rates on a new survey.

@@ -16,27 +16,33 @@
 \setlength{\tabcolsep}{4.5pt}
 \raggedbottom
 \setlength{\emergencystretch}{3em}
-\newcommand{\sub}[1]{\par\medskip{\large\bfseries\sffamily\color{Ink}#1\par}\nobreak}
+\newcommand{\sub}[1]{\subsection{#1}}
 \newcommand{\kicker}[1]{{\sffamily\bfseries\small\color{Teal}#1\par}\nobreak}
-\newcommand{\chaptertitle}[2]{\newpage\pdfbookmark[0]{#2}{part\thepage}\kicker{#1}\vspace{1pt}{\raggedright\color{Ink}\sffamily\fontsize{21}{24}\selectfont\bfseries #2\par}\vspace{5pt}}
+
 \newcommand{\mathline}[1]{\par\begingroup
 \setlength{\fboxsep}{9pt}\sbox0{$\displaystyle #1$}
 \colorbox{Mist}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][c]{\color{Ink}\ifdim\wd0>.92\linewidth\resizebox{.92\linewidth}{!}{\usebox0}\else\usebox0\fi}}\par\endgroup}
 \newcommand{\entry}[2]{\par\noindent\hangindent=2.7em\hangafter=1\makebox[2.7em][l]{\textsf{\bfseries\color{Muted}#1}}#2\par}
+\setcounter{secnumdepth}{1}
+\clubpenalty=7000\widowpenalty=7000\displaywidowpenalty=7000
 \makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-2.6ex plus -.6ex minus -.1ex}{.7ex}{\raggedright\color{Ink}\LARGE\sffamily\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-1.6ex plus -.2ex}{.2ex}{\raggedright\color{Teal}\large\sffamily\bfseries}}
 \def\ps@research{\def\@oddhead{\hbox to\textwidth{\color{Teal}\rule{15pt}{3pt}\hspace{7pt}\small\sffamily\bfseries RESEARCH\hfill\color{Muted}\footnotesize humansim-valid-panel}}
 \def\@oddfoot{\hbox to\textwidth{\sffamily\footnotesize\color{Muted}Jinwoo Bae\hfill Technical report\quad\textcolor{Teal}{\bfseries\thepage}}}
 \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
 \makeatother
 \pagestyle{research}
 \begin{document}
+
+
 \color{Ink}
 \linespread{1.075}\selectfont
 
 
 \pdfbookmark[0]{Updating survey forecasts as fieldwork progresses}{opening}
 
-\kicker{01\quad RESEARCH QUESTION}
+\kicker{RESEARCH QUESTION}
 
 {\raggedright\fontsize{25}{28}\selectfont\sffamily\bfseries Updating survey forecasts as fieldwork progresses\par}
 
@@ -46,11 +52,11 @@
 
 The 2024 ANES item V242036 asks about contact with a federal elected official or staff in the previous year. The development study asks whether fresh answers improve forecasts for new recruits relative to an update based on prior panel responses.
 
-\sub{Main finding}
+\textsf{\bfseries\color{Teal}Principal finding.}\enspace
 
 The roster-balanced update achieved the lowest pooled Brier loss, while the prespecified block rule kept the previous-day panel. A single pooled loss also leaves the direction of population error undetermined.
 
-\sub{Issuance before scoring}
+\section{Issuance before scoring}
 
 Calibration and evaluation have distinct roles. Each probability is locked before joining the evaluation answer. The retrospective workflow uses interview completion date as a proxy for availability. A delay between completion and actual access could change what a live forecaster knows.
 
@@ -67,11 +73,29 @@ F0, E6, F1 and F3 & Weighted individual and rate errors & Development \\
 \bottomrule
 \end{tabular}\par\endgroup
 
-\vfill{\small\sffamily\color{Muted}Source revision\quad\href{https://github.com/ReviveCoding/humansim-valid-panel/tree/e1c2771e5f35ed247a11246cd371ecaa7b4ef35c}{\texttt{e1c2771e5f35}}\hfill Recorded evidence \enspace 2\quad Analysis \enspace 3\quad Audit \enspace 4\par}
+
 
 \normalsize
 
-\chaptertitle{02\quad EVIDENCE}{Experimental record}
+
+
+\section{Estimating an update from the available roster}
+
+The 105 issue days use a strictly earlier completion rule. The available roster includes eligible pre-election participants even if they never supply a post-election answer. It can inform the covariate mix without making the outcome available. Keep the 400 calibration recruits separate. The common evaluation contains 904 early and 1,026 later scored interviews, with the latter period starting 27 November 2024. The 201 positive answers imply an unweighted sample fraction of 10.41\%. Use final survey weights for evaluation only.
+
+\subsection{Controlled reweighting}
+
+For each issue day and target fold form indicator vector $x$ from age group, interview mode and historical risk bands. The cutoffs for predicted risk are 0.05 and 0.15. Let $m$ denote unweighted indicator means in the available roster. For earlier panel respondents with original weight $d_i$, E6 uses
+
+\mathline{w_i(\beta)=d_i\exp\{\operatorname{clip}(x_i^\top\beta,-\log3,\log3)\},\qquad \tilde w_i=w_i/\sum_jw_j.}
+
+Minimize $\|\sum_i\tilde w_i x_i-m\|_2^2+0.01\|\beta\|_2^2$ on varying source columns. For a category absent from all eligible panel records every weighted source mean in that coordinate is zero. The squared mismatch therefore has lower bound $m_j^2$. Log unsupported categories alongside residual imbalance. The multiplier cap applies before normalization.
+
+\subsection{Effective support}
+
+Retain the E4 update with 20 pseudo-observations. Kish effective size is $n_{\rm eff}=(\sum w_i)^2/\sum w_i^2$. By Cauchy-Schwarz it cannot exceed the number of positive weights. Equality requires equal weights. With 20 equally weighted cases a factor $n_{\rm eff}/(n_{\rm eff}+20)$ gives one half. If the same nominal panel has effective size five the factor is one fifth. Concentrating weights on a scarce profile can reduce the update even when roster balance improves. Use E4 in the absence of usable prior data or an available roster.
+
+\section{Results for the specified comparison}
 
 \begingroup 
 
@@ -103,7 +127,17 @@ The direction of the paired contrast means the fresh-sample update lost on the p
 
 \endgroup
 
-\chaptertitle{03\quad ANALYSIS}{Why rate accuracy and individual error separate}
+
+
+\section{Survey uncertainty and selection}
+
+The archived design comparisons are F3 minus F0, 0.00045718 with interval \ensuremath{-}0.00229770 to 0.00321205, and F3 minus F1, 0.00063680 with interval \ensuremath{-}0.00202491 to 0.00329850. Both span zero. Neither gives an interval for E6 minus F0.
+
+For matched forecasts $a_i,b_i$ form $d_i=(a_i-y_i)^2-(b_i-y_i)^2$. Each deletion replicate needs the same survey factors for both predictions. If deletion changes the calibration stream, recompute its odds adjustment before scoring. Holding the update fixed measures only variability of the scored sample.
+
+The record lists 2,109 fresh-sample and 101 panel deletions and 2,079 design degrees of freedom. A separate group-rate test must recompute both weighted means on each replicate before applying the absolute value. Taking the absolute value after averaging replicate differences can suppress opposing errors by Jensen's inequality.
+
+\section{Why rate accuracy and individual error separate}
 
 Normalize nonnegative survey weights so they sum to one. Let $e_i=p_i-y_i$ and $\mu=\sum_i w_i e_i$ under that normalization. The signed rate error is $\mu$ when forecasts and outcomes refer to the same weighted respondents.
 
@@ -132,33 +166,83 @@ Weighted individual loss decomposes exactly into squared rate error and residual
 
 These are compatible second-moment partitions for a fixed total, without asserting a particular observed rate. At two percentage points the squared mean alone is 0.0004, close in magnitude to the F3 versus F0 difference. The Brier difference cannot locate the component that moved.
 
-\chaptertitle{04\quad VERIFICATION}{Separating probability quality from action quality}
+
+
+\section{HumanSim-Valid before the ANES analysis}
+
+\subsection{Earlier HumanSim-Valid experiments}
+
+{\small\sffamily\color{Muted}A1, pp. 2, 3\par}\nopagebreak
+
+Respondent-level hashing kept all questions from one person in one split. Training used five outer folds and four inner folds. No participant overlapped across the four roles. Eligibility, weights, outcome availability, identifiers, strata and primary sampling units (PSUs) were excluded from model inputs. Survey weights enter fitting and evaluation. Within an item the compared methods use the same valid people and weights. The ten item losses receive equal weight. Valid development samples ranged from 951 to 967 per item. Kish effective sizes were about 447 to 453. The analysis retains the full positive-weight survey design for domain variance.
+
+Half-Brier loss is half the sum over classes of squared deviations between a predicted probability vector and the respondent's one-hot choice. Aggregate TV is half the sum of absolute deviations between weighted predicted and observed class shares within an item. Log loss penalizes assigning a low probability to the observed choice. All three favor smaller values. A model can rank respondents more accurately while systematically shifting the mean response share.
+
+A00 uses weighted item priors. A01 uses L2 logistic regression. A02 uses histogram gradient boosting. A03 scores demographic-only Qwen, A04 scores full-history Qwen, and A05 mixes both model families at a fixed weight. A06 allocates calls uniformly at matched realized counts. A07 ranks expected individual loss reduction per predicted input token. A08 holds selection and mixture fixed and removes final temperature scaling. A09 rebuilds all components with the five demographic fields. D01 selects by entropy and D02 fits class offsets without Qwen. Development covers 0\%, 10\%, 25\%, 50\% and 100\% as applicable. The primary final routing budget is 25\%.
+
+\subsection{History, calibration offsets and the item mix}
+
+{\small\sffamily\color{Muted}A1, pp. 4, 5\par}\nopagebreak
+
+Full-history boosting reduced individual loss 6.97\% versus priors but increased aggregate TV 46.83\%. It beat the prior on individual loss for nine items and aggregate TV for two. Adding twenty historical responses to demographic-only boosting reduced individual loss from 0.252837 to 0.242159 (4.22\%) and TV from 0.045520 to 0.043104. The analogous logistic comparison improved individual prediction but increased TV.
+
+Training-share adjustment chooses class intercepts such that weighted mean predictions on calibration covariates match the training item shares. Development labels supply no targets for this fit. Relative to the strong item prior, this model reduced individual loss 7.38\% and TV 4.05\%, with wins on nine and five items respectively. Relative to D02 its TV reduction was 25.40\%. Simply mixing raw boosting with the prior lowered TV but worsened individual loss.
+
+The three civic items on meetings, contact and volunteering accounted for 51.6\% of the TV improvement. Their "yes" overpredictions fell from 3.65, 3.62 and 3.16 percentage points to 0.64, 1.16 and 0.91 respectively. Traditional news, scientists and referenda accounted for 58.3\% of the residual TV after adjustment. Topic and response scale vary together. The item contrast does not isolate a causal effect of either.
+
+\subsection{What changes under mixture estimation}
+
+{\small\sffamily\color{Muted}A1, p. 6\par}\nopagebreak
+
+When one pooled fit was evaluated within each group, training-share adjustment reduced TV by 6.42\% for the panel, 11.45\% for new web and 16.60\% for new face-to-face respondents. The pooled 34.7\% reduction can be larger because signed class errors cancel across groups. A stronger transfer test removed each evaluation group from both fitting and calibration and refitted thirty item models.
+
+Equal probability mixing reduced TV relative to raw boosting by 14.24\%, 17.38\% and 6.44\%, respectively, and lowered individual loss in each group. The two-component panel loss reduction of 0.000437 comprised approximately 0.000211 in squared mean bias and 0.000227 in centered dispersion. For raw training-share adjustment, panel TV improved just 2.30\% and individual loss worsened. Its web and face-to-face TV improvements were 18.41\% and 5.21\%. Group composition and training size both changed.
+
+The corresponding held-group personal losses for the training-share offset were 0.247394, 0.244498 and 0.248028. In the panel the equal mixture improved TV over D02 by only 0.000149. Across the whole development set the mixture had 0.001831 more TV than the training-share offset. Its earlier pooled individual upper bound was 0.241366.
+
+For adaptive mixing, 300 additional item models used four-fold fits within six training subgroups. Original boosting and 500 nested fits were reused. Before scoring actual calibration or development groups, the learned intercept mixture selected strength 0.25 with all three groups available, and zero in every leave-one-group-out fit. For each group, compare TV with the better single calibrator, then take the worst group regret. Equal probability mixing scored 0.000782, equal intercept mixing 0.000940 and learned intercept mixing 0.005136. The learned candidate lost by 0.004354 to the fixed probability mixture. The latter retained 94.41\% of the training-share improvement on new web. The learned candidate met personal-loss limits but failed its web retention and superiority criteria.
+
+\subsection{Testing selective inference at a fixed call budget}
+
+{\small\sffamily\color{Muted}A1, p. 7\par}\nopagebreak
+
+A fixed Qwen2.5-1.5B-Instruct checkpoint scored valid option labels without sampling. Both orderings used the same profile and question. Each within-order softmax was mapped back to semantic class order before averaging. On the real 16-person, two-item, two-input pilot, all 64 requests returned valid distributions (128 physical sequences, 46,412 input tokens). Forward passes took 19.47 seconds, the full pilot 345.14 seconds, and loading and verification 321.03 seconds. Peak allocation was 3.46 GiB. Maximum probability-sum error was 2.2 $\times$ $10^{-16}$. Mean order TV was 0.7306 and maximum TV 0.9835. Under full history, zero of sixteen people had matching top choices for volunteering. The pilot measured scoring behavior, not personal accuracy. Its 10.7-hour active-time projection excluded contention and cooling.
+
+The saved training prefix contained 2,648 requests from 265 people (264 had all ten items). Its 2,631 valid responses were evaluated out of fold. Order reversal changed the top choice on 2,051/2,648 (77.5\%). mean order TV was 0.6733. Qwen-only half-Brier was 0.381114 forward, 0.622779 reversed and 0.379412 averaged. A 25\% all-call mixture gave 0.265302, 0.282461 and 0.266223 respectively, versus 0.259695 for no calls. The forward and reverse 25\% mixtures increased loss over no calls by 0.005607 and 0.022766. At 50\% and 75\% weight the order-averaged loss rose to 0.288352 and 0.326082.
+
+A stability rule chose 662 requests with 59.06\% order agreement, versus 22.55\% expected under uniform selection. Earlier exploration rounded this to 59.2\%. It consumed 722,856/2,909,872 input tokens (24.84\%). Loss was 0.260498 versus 0.260565 under item/length/count-matched random allocation and 0.259695 for no calls. Based on unrounded losses, stability selection gained 0.000066 versus matched random but cost 0.000803 versus no calls. Only 265 requests fell in cells permitting reallocation. Stability predicted agreement between orderings better than it predicted human responses. Within items, low-confidence cases had mean gain -0.004818 versus -0.008589 elsewhere (seven of ten items relatively better). Cases with missing inputs had -0.009945 versus -0.006187 (four of ten. 27-28 valid cases per item).
+
+The later item-and-entropy policy selected 660/2,648 (24.92\%). It used 731,746 tokens (25.15\%) versus 731,838.6 expected under matched random selection. There were 59 exchangeable cells with 807 requests. Leaving out each fold in turn preserved a loss disadvantage versus random of 0.000215 to 0.000264. Cross-fitted common mixture weights ranged from 0.99\% to 3.65\%. Item-weight learning improved the courts item by approximately 0.000426 but worsened average loss. Logical calls and cached token counts do not establish wall-clock or energy savings.
+
+\subsection{Contact transfer and design uncertainty}
+
+{\small\sffamily\color{Muted}A1, pp. 8, 9\par}\nopagebreak
+
+On contact, the transferred learned intercept mixture minus the fixed probability mixture had a half-Brier difference of +0.000531 (paired 95\% interval +0.000356 to +0.000706) and TV difference +0.005948 (+0.005803 to +0.006093). Even the better of these two mixtures lost to raw boosting on contact and on the three-item average. Fixed mixture minus boosting on the three-item average was +0.000265 for half-Brier (+0.000170 to +0.000361) and +0.001203 for TV (+0.001061 to +0.005425). For the matched 23-input 2024 development comparison, boosting-to-mixture TV decreased from 0.010472 to 0.009265. In 2020 it increased from 0.034849 to 0.036052.
+
+Among the 704 hashed development respondents, training-share adjustment minus boosting gave individual difference -0.000859 with one-sided 97.5\% upper bound -0.000195, passing +0.005. The observed TV difference was -0.011439, but the upper bound +0.021453 exceeded -0.010. D02 also failed the joint criterion (TV upper bound +0.033231). The two-stage design retained 131 strata and 1,934 PSUs and was checked against 2,000 replicates in R survey 4.5 and svrep 0.9.2. Maximum relative difference in nonzero standard errors was 2.2 $\times$ $10^{-16}$. Simultaneous intervals for the absolute-value transformation used 20,000 draws.
+
+For conditional sample-size planning, hold the covariance, nonresponse and design effects near the observed calibration contrast and scale standard errors by inverse square root of sample size (reference df 321). At true individual difference zero and TV difference -0.015, none of 2,000 simulations jointly passed at each of 700, 1,000, 1,500, 2,500 and 4,000 respondents. Median TV upper bounds were +0.015201, +0.014137, +0.012858, +0.010217 and +0.006861, respectively. Personal noninferiority passed in every primary-scenario run. The Wilson upper bound for each zero joint-pass rate was about 0.192\%. Five effect/ boundary scenarios and an empirical replicate sensitivity check were considered. No size met the 80\% planning target. Policy-specific covariance could change this result.
+
+\section{Reproducing the comparison}
 
 \kicker{Audit unit\quad primary sampling unit}
 
 For each deletion replicate renormalize the retained weights and reconstruct both squared means and dispersions. Sum these components before differencing the two methods. Check whether the time at which a response entered calibration preceded issuance. Delayed answers can invalidate an otherwise correct score.
 
-\sub{Statistical considerations}
-
-For a binary event with conditional probability $q$, consider a forecast $p$ issued before observing its realization. Conditional expected squared error decomposes into an irreducible event term and the squared discrepancy in the forecast.
-
-\mathline{E[(p-Y)^2\mid X]=q(1-q)+(p-q)^2,\qquad q=P(Y=1\mid X).}
-
-Expand $q(1-p)^2+(1-q)p^2$ and complete the square. The second term vanishes at $p=q$. A monotone transformation can preserve a ranking while changing the value of this term. Binning scores can also mask positive and negative calibration errors inside a bin.
-
-To compare probability quality, keep the cohort and its weights fixed and preserve both raw and recalibrated predictions. To compare decisions, apply the exact threshold or budget separately. If outcomes arrive late, inspect the scoring mask by forecast level. Informative missingness can change the apparent calibration even when the scoring code is correct.
-
 \sub{Decision and replication}
 
 The four-block development rule retained F0 despite E6's lower pooled score. Reconcile issue counts and weights in the ANES record before replaying the historical kit. For an independent test, freeze the sampling frame and record when each answer becomes available. The development table cannot establish improvement in both individual forecasts and population rates on a new survey.
 
-\chaptertitle{05\quad SOURCES}{Evidence and references}
 
-\sub{humansim-valid-panel}
 
-{\small\sffamily\color{Muted}The repository links below identify the evidence revision. The additional calculations on pages 2 and 3 use the stated inputs and assumptions.\par}
+\section{Study records and references}
+
+\subsection{Source files at the evidence revision}
 
 \begingroup\small\raggedright
+
+
 
 \entry{R1}{\href{https://github.com/ReviveCoding/humansim-valid-panel/blob/e1c2771e5f35ed247a11246cd371ecaa7b4ef35c/README.md}{Project documentation}}
 
@@ -170,15 +254,25 @@ The four-block development rule retained F0 despite E6's lower pooled score. Rec
 
 \entry{R5}{\href{https://github.com/ReviveCoding/humansim-valid-panel/blob/e1c2771e5f35ed247a11246cd371ecaa7b4ef35c/docs/study-guide.md}{docs/\allowbreak{}study-guide.md}}
 
-\entry{A1}{Jinwoo Bae. HumanSim-Valid. Interim Technical Report, English edition. Ten-item development comparison.}
+
+
+\entry{A1}{Jinwoo Bae. \emph{HumanSim-Valid. Interim report}. Author archive. Page references identify the material adapted in the experimental account.}
 
 \endgroup
 
-\sub{Methods and data}
+\subsection{Methods and data}
+
+
 
 ANES [M1] defines the item and survey design. The probability score [M2] is evaluated using the study weights. Resampling theory [M3] provides background. The recorded contact comparison specifically uses paired sampling-unit deletions.
 
+
+
+\textsf{\color{Teal}[S1]} The Brier score identifies conditional probabilities. A loss on a population mean does not identify each participant's response probability.
+
 \begingroup\small\raggedright
+
+
 
 \entry{M1}{\href{https://electionstudies.org/data-center/2024-time-series-study/}{American National Election Studies. 2024 Time Series Study. Study design and documentation.}}
 
@@ -186,9 +280,15 @@ ANES [M1] defines the item and survey design. The probability score [M2] is eval
 
 \entry{M3}{\href{https://doi.org/10.1214/aos/1176344552}{B. Efron (1979). Bootstrap Methods: Another Look at the Jackknife. Annals of Statistics. 10.1214/aos/1176344552}}
 
+
+
+\entry{S1}{\href{https://doi.org/10.1198/016214506000001437}{Tilmann Gneiting and Adrian E. Raftery (2007). Strictly proper scoring rules, prediction, and estimation. Journal of the American Statistical Association 102, 359-378.}}
+
 \endgroup
 
-\vfill\textcolor{Teal}{\rule{\linewidth}{.5pt}}
+\medskip\textcolor{Teal}{\rule{\linewidth}{.5pt}}
+
+
 
 {\small\sffamily\href{https://github.com/ReviveCoding/humansim-valid-panel}{ReviveCoding / humansim-valid-panel}\par}
 

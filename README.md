@@ -15,7 +15,9 @@ The nonfinal new-recruit cohort had 1,931 issued forecasts over 105 dates. Of th
 | Mode-conditional update (F1) | 0.08145365 |
 | Direct fresh-sample calibration (F3) | 0.08209045 |
 
-The F3 minus F0 Brier difference was +0.00045718 (95% interval −0.00229770 to +0.00321205). The F3 minus F1 difference was +0.00063680 (−0.00202491 to +0.00329850). Both comparisons used 2,210 paired PSU deletions. The four-block development rule retained F0. Independent survey fieldwork awaits a new sampling frame. The ANES development results use interview completion date as a proxy for availability.
+E6 had the lowest pooled Brier score (0.08136753). The [four-block development rule](TECHNICAL_REPORT.md) retained F0. Lower pooled error alone did not determine selection.
+
+The F3 minus F0 Brier difference was +0.00045718 (95% interval −0.00229770 to +0.00321205). The F3 minus F1 difference was +0.00063680 (−0.00202491 to +0.00329850). Both comparisons used 2,210 paired PSU deletions. Independent survey fieldwork awaits a new sampling frame. The ANES development results use interview completion date as a proxy for availability.
 
 [Aggregate results](results/anes-contact.json) · [E6 protocol](E6_PROTOCOL.md) · [Methods and historical experiments](docs/study-guide.md)
 

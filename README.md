@@ -4,6 +4,8 @@ HumanSim Valid Panel forecasts individual survey answers and estimates populatio
 
 The fieldwork pipeline assigns distinct calibration and evaluation roles, issues probabilities using information available by the issue date, verifies those probabilities, and joins evaluation answers after the forecast is locked. The evaluation compares survey-weighted Brier loss and population rate error. A stratified delete-one primary sampling unit (PSU) jackknife carries shared sampling variation through the paired comparison.
 
+Across 1,931 development forecasts, E6 had the lowest pooled Brier score on the 1,930 valid answers. The prespecified four-block comparison retained the previous-day update (F0).
+
 ## Development evidence
 
 The nonfinal new-recruit cohort had 1,931 issued forecasts over 105 dates. Of the 1,930 valid answers, 201 were positive. There were 904 valid early answers and 1,026 valid late answers.
